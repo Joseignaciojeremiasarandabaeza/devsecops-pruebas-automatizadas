@@ -1,5 +1,11 @@
-def saludo(nombre: str) -> str:
-    return f"Hola, {nombre}! Pipeline DevSecOps operativo."
+from flask import Flask, request
 
-if __name__ == "__main__":
-    print(saludo("Equipo"))
+     app = Flask(__name__)
+
+     @app.route('/hello')
+     def hello():
+         name = request.args.get('name', 'Invitado')
+         return f"Hello, {name}!"
+
+     if __name__ == '__main__':
+         app.run(host='0.0.0.0', port=5000, debug=True)
